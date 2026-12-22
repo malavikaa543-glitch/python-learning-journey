@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Employee Management</h1>
+        <p>Manage your employee records</p>
+    </header>
+
+    <main>
+        <section class="form-container">
+            <h2>Add Employee</h2>
+
+            <form id="employeeForm">
+                <input type="text" id="name" placeholder="Employee Name" required>
+
+                <input type="number" id="age" placeholder="Age" min="18" required>
+
+                <input type="number" id="salary" placeholder="Salary" min="0" required>
+
+                <input type="text" id="department" placeholder="Department" required>
+
+                <button type="submit">Add Employee</button>
+            </form>
+        </section>
+
+        <section class="employee-container">
+            <h2>Employee List</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search employees..."
+            >
+
+            <p id="employeeCount">Total Employees: 0</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Salary</th>
+                            <th>Department</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeTable">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage">No employees found.</p>
+        </section>
+
+        <section class="details-container" id="detailsContainer">
+            <h2>Employee Details</h2>
+            <div id="employeeDetails"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Employee Management Practice Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
