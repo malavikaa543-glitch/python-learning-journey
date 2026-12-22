@@ -1,9 +1,11 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import select
+
 from database import get_db
 from models import Employee, Department
 from schemas import EmployeeRequest, EmployeeUpdate, EmployeeResponse
+
 
 router = APIRouter(
     prefix="/employees",
@@ -11,9 +13,25 @@ router = APIRouter(
 )
 
 @router.get("/", response_model=list[EmployeeResponse])
-def get_employees(db: Session = Depends(get_db)):
-    employees = db.scalars(select(Employee)).all()
+def get_employees(
+    department_id: int | None = None,
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=10, gt=0, le=100),
+    db: Session = Depends(get_db)
+):
+    statement = select(Employee)
+
+    if department_id is not None:
+        statement = statement.where(
+            Employee.department_id == department_id
+        )
+
+    employees = db.scalars(
+        statement.offset(skip).limit(limit)
+    ).all()
+
     return employees
+
 @router.post("/", response_model=EmployeeResponse, status_code=201)
 def create_employee(
     data: EmployeeRequest,
@@ -100,4 +118,5 @@ def delete_employee(
     employee.is_active = False
 
     db.commit()
+
     return None

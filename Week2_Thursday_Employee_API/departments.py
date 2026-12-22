@@ -7,7 +7,7 @@ from schemas import DepartmentRequest, DepartmentResponse
 
 router = APIRouter(prefix="/departments", tags=["Departments"])
 
-@router.post("/", response_model=DepartmentResponse)
+@router.post("/", response_model=DepartmentResponse, status_code=201)
 def create_department(
     data: DepartmentRequest,
     db: Session = Depends(get_db)
