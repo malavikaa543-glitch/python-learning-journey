@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration</title>
+
+    <link rel="stylesheet" href="./src/output.css">
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Employee Management System</h1>
+        <p>Employee Registration Form</p>
+    </header>
+
+    <main>
+        <section class="form-container">
+
+            <h2>Register New Employee</h2>
+
+            <form>
+
+                <fieldset>
+                    <legend>Personal Information</legend>
+
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email" required>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="Enter phone number" required>
+
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob">
+
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender">
+                        <option value="">Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Professional Information</legend>
+
+                    <label for="employeeId">Employee ID</label>
+                    <input type="text" id="employeeId"
+                           name="employeeId" required>
+
+                    <label for="department">Department</label>
+                    <select id="department" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="cse">CSE</option>
+                        <option value="hr">HR</option>
+                        <option value="finance">Finance</option>
+                        <option value="marketing">Marketing</option>
+                    </select>
+
+                    <label for="designation">Designation</label>
+                    <input type="text" id="designation"
+                           name="designation">
+
+                    <label for="joiningDate">Joining Date</label>
+                    <input type="date" id="joiningDate"
+                           name="joiningDate">
+
+                    <p>Employment Type</p>
+
+                    <label>
+                        <input type="radio" name="employment"
+                               value="full-time">
+                        Full Time
+                    </label>
+
+                    <label>
+                        <input type="radio" name="employment"
+                               value="part-time">
+                        Part Time
+                    </label>
+
+                    <p>Skills</p>
+
+                    <label>
+                        <input type="checkbox" name="skills"
+                               value="python">
+                        Python
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="skills"
+                               value="javascript">
+                        JavaScript
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="skills"
+                               value="sql">
+                        SQL
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Additional Information</legend>
+
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address"
+                              rows="4"
+                              placeholder="Enter your address"></textarea>
+                </fieldset>
+
+                <div class="form-buttons">
+                    <button type="submit">Register Employee</button>
+                    <button type="reset">Clear Form</button>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Employee Management System | 2026</p>
+    </footer>
+
+</body>
+</html>
